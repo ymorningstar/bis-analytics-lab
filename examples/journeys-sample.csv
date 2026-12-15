@@ -1,0 +1,401 @@
+journey_id,path,touches,converted,revenue_usd
+0,search > affiliate > search > affiliate,4,False,0.0
+1,search > social,2,False,0.0
+2,email > search > search > email > social > direct,6,True,22.39
+3,search > display,2,False,0.0
+4,affiliate,1,False,0.0
+5,social > email > affiliate > social > email > search,6,True,46.81
+6,display > search > social > search > social > search,6,True,33.55
+7,affiliate > direct > direct > email,4,True,41.04
+8,affiliate > display,2,False,0.0
+9,search > affiliate,2,False,0.0
+10,social > search > search,3,False,0.0
+11,email > display > social > email,4,False,0.0
+12,display > affiliate > search,3,False,0.0
+13,email,1,False,0.0
+14,social > search > social,3,False,0.0
+15,direct > social,2,False,0.0
+16,affiliate > social > direct > search > social,5,False,0.0
+17,email > direct > social > social,4,True,128.99
+18,email > social > email,3,False,0.0
+19,search > social > display > affiliate > display,5,False,0.0
+20,search > search > search > search > search,5,True,24.29
+21,search > direct > email,3,False,0.0
+22,search > affiliate > direct,3,True,20.52
+23,email > affiliate,2,False,0.0
+24,affiliate > search > email,3,False,0.0
+25,email,1,False,0.0
+26,search > display > search > email > direct > social,6,True,40.32
+27,search > display,2,False,0.0
+28,search > social > social,3,False,0.0
+29,display > search > search,3,True,70.38
+30,affiliate > email,2,False,0.0
+31,display > display > affiliate > display,4,True,50.21
+32,social > display > direct,3,False,0.0
+33,email > search > display > display > display > social > social > social,8,False,0.0
+34,social > affiliate > direct > social,4,False,0.0
+35,direct > search > search > direct,4,False,0.0
+36,affiliate > search > display,3,False,0.0
+37,search,1,False,0.0
+38,direct > direct,2,False,0.0
+39,search > search,2,True,88.04
+40,email > search > email,3,False,0.0
+41,search > search > search > direct > direct,5,False,0.0
+42,affiliate > search > social,3,True,33.83
+43,display > social > search > display > search > direct > email > social,8,True,58.5
+44,direct,1,False,0.0
+45,social > social > display > affiliate > social,5,True,42.05
+46,display > search,2,False,0.0
+47,email > email > direct > search > social,5,False,0.0
+48,email,1,False,0.0
+49,display > display > email,3,False,0.0
+50,social > social > display > social > social,5,False,0.0
+51,display > social > display > search,4,False,0.0
+52,social > search > social > social > social,5,False,0.0
+53,search > direct > social > display > search,5,True,78.32
+54,social > search > social > display > display > search,6,False,0.0
+55,display > search,2,False,0.0
+56,social > display > search,3,True,34.07
+57,social > display,2,False,0.0
+58,display > social,2,False,0.0
+59,social > social > search > social > display,5,True,41.13
+60,search > search > social,3,False,0.0
+61,display > search,2,False,0.0
+62,direct > direct > display,3,False,0.0
+63,direct > direct > search,3,True,12.9
+64,social > email > search > display > display > social > affiliate > display,8,True,50.36
+65,social > direct,2,False,0.0
+66,display > search > search > affiliate,4,True,43.2
+67,display > search > email > search,4,False,0.0
+68,search,1,False,0.0
+69,affiliate > social > display,3,False,0.0
+70,search > direct > display > search,4,False,0.0
+71,search > search > search > search,4,True,32.47
+72,email > email > search > search,4,True,36.68
+73,email,1,False,0.0
+74,social,1,False,0.0
+75,search,1,False,0.0
+76,social > search > search > email,4,False,0.0
+77,email > affiliate > email > search,4,False,0.0
+78,search > email > display,3,True,101.15
+79,display > direct > search > search,4,False,0.0
+80,social > search,2,False,0.0
+81,search,1,False,0.0
+82,social > direct > display,3,False,0.0
+83,affiliate > search > social,3,False,0.0
+84,search > search,2,True,143.31
+85,search > social > display,3,False,0.0
+86,display > search > search > social > email,5,True,86.06
+87,direct > display,2,False,0.0
+88,social > direct,2,False,0.0
+89,email > social,2,False,0.0
+90,social > display > direct > direct,4,False,0.0
+91,display > social > social > social > social > search,6,False,0.0
+92,search > search > social > display,4,False,0.0
+93,display > display > social,3,True,70.35
+94,email > email > search,3,True,27.62
+95,search > direct,2,False,0.0
+96,social > email > display,3,False,0.0
+97,search,1,True,27.3
+98,search > direct,2,False,0.0
+99,search > direct,2,False,0.0
+100,search,1,False,0.0
+101,search,1,True,61.82
+102,display > display > email > email,4,False,0.0
+103,affiliate > search > search > display > affiliate > display,6,True,57.42
+104,search > email > search > social > search,5,True,112.7
+105,direct > email > search,3,False,0.0
+106,social > email,2,False,0.0
+107,social > affiliate > display,3,False,0.0
+108,display > search > social,3,False,0.0
+109,social,1,True,51.03
+110,social,1,False,0.0
+111,affiliate > direct > social,3,False,0.0
+112,display > social > email,3,True,80.19
+113,search > search > display,3,False,0.0
+114,affiliate > affiliate > display > email > search > email > social,7,True,71.2
+115,search > search > search,3,True,66.98
+116,social > social > direct,3,False,0.0
+117,affiliate > display > search > search,4,True,34.84
+118,search > search,2,False,0.0
+119,display > affiliate > email,3,False,0.0
+120,social > search > email > display,4,True,135.3
+121,search > display > display > email,4,True,28.22
+122,display > social > direct,3,True,28.08
+123,social > search,2,False,0.0
+124,display > direct > social,3,True,21.53
+125,email > social > display,3,False,0.0
+126,search,1,False,0.0
+127,search > email,2,False,0.0
+128,email,1,False,0.0
+129,affiliate > email,2,False,0.0
+130,display > search,2,False,0.0
+131,search > social > affiliate > email,4,False,0.0
+132,social > direct > email,3,False,0.0
+133,social > email > direct > display > social,5,False,0.0
+134,affiliate > social > affiliate,3,False,0.0
+135,display,1,False,0.0
+136,affiliate > social > search,3,False,0.0
+137,social > social > direct > search > email,5,False,0.0
+138,direct > search > search,3,False,0.0
+139,search > social > direct > display > search,5,False,0.0
+140,display > search > social > direct > email > email,6,True,19.93
+141,affiliate > search,2,False,0.0
+142,search > social > search > email,4,False,0.0
+143,search > direct,2,False,0.0
+144,direct,1,False,0.0
+145,search > display > direct > search > display,5,False,0.0
+146,display > social > social > social > social,5,False,0.0
+147,search > affiliate,2,True,26.36
+148,email > direct > search > direct,4,False,0.0
+149,social > display > search > search > affiliate,5,False,0.0
+150,email > email > email,3,True,27.15
+151,social > display > direct > direct,4,False,0.0
+152,social > social > email,3,False,0.0
+153,email > social > email > search,4,False,0.0
+154,email > direct,2,False,0.0
+155,affiliate > search,2,False,0.0
+156,search > display,2,True,46.25
+157,social > social,2,False,0.0
+158,display > direct,2,False,0.0
+159,email > direct > social > social > search,5,True,27.5
+160,search > social > display > search,4,True,19.48
+161,display > display > display > display > affiliate > social,6,False,0.0
+162,social > social > social,3,False,0.0
+163,search > social > direct > search,4,False,0.0
+164,social > search > social > social,4,True,44.55
+165,social > search > search > search > social,5,False,0.0
+166,social > search > search > direct,4,True,20.15
+167,display > search > display,3,False,0.0
+168,social > search > search > search > search,5,False,0.0
+169,social > social > social > display,4,True,189.06
+170,search > social > social > display,4,False,0.0
+171,search,1,False,0.0
+172,email > affiliate > social,3,True,47.25
+173,social > affiliate > display > search,4,False,0.0
+174,direct > social > display,3,True,229.99
+175,search,1,False,0.0
+176,search > search > affiliate,3,False,0.0
+177,affiliate > affiliate > social,3,False,0.0
+178,affiliate > social > search > social > social > display,6,True,41.01
+179,search > social > search > affiliate > search > search > social,7,False,0.0
+180,search,1,False,0.0
+181,affiliate > display > email,3,False,0.0
+182,social > social > social,3,False,0.0
+183,display > email > social > display,4,False,0.0
+184,display > search > search > search,4,True,40.53
+185,email > affiliate > search,3,False,0.0
+186,social > social,2,False,0.0
+187,display > search > direct > email,4,False,0.0
+188,search > social > display,3,True,31.4
+189,direct > social,2,False,0.0
+190,affiliate,1,False,0.0
+191,email > display > display,3,True,161.06
+192,affiliate > search > search > social,4,False,0.0
+193,social,1,False,0.0
+194,affiliate > search > display > affiliate,4,True,29.02
+195,social > social > social > social,4,False,0.0
+196,display > search,2,False,0.0
+197,social > email,2,False,0.0
+198,search > direct > search > search,4,False,0.0
+199,search > direct > search > social,4,False,0.0
+200,social > search > direct > search,4,True,54.58
+201,affiliate > display,2,False,0.0
+202,affiliate > direct > social > search > affiliate > display,6,False,0.0
+203,search > search > social,3,False,0.0
+204,search > affiliate > search,3,False,0.0
+205,social > display,2,False,0.0
+206,search > direct,2,False,0.0
+207,social > direct > social,3,False,0.0
+208,display > affiliate > affiliate,3,False,0.0
+209,search > social > display > display,4,False,0.0
+210,affiliate > direct,2,False,0.0
+211,social > direct > social > display > display,5,False,0.0
+212,direct > direct > search,3,False,0.0
+213,display > affiliate > email,3,False,0.0
+214,social > social > search > search > social > search,6,False,0.0
+215,display > social > email,3,False,0.0
+216,search > direct > social > search,4,False,0.0
+217,social > display > direct,3,False,0.0
+218,display > direct > search > display > social,5,True,14.46
+219,search > social,2,True,90.85
+220,social > display,2,False,0.0
+221,display > direct > social > direct,4,True,48.66
+222,search > display > display,3,True,61.36
+223,search > social > search > search > social,5,True,28.18
+224,social > direct > email > email > display > social > affiliate > search,8,True,54.85
+225,search > email,2,False,0.0
+226,affiliate > search,2,False,0.0
+227,display > display > social > search > search,5,False,0.0
+228,affiliate > social,2,False,0.0
+229,email > social > search > search > social,5,False,0.0
+230,direct > social,2,False,0.0
+231,display > search,2,False,0.0
+232,search > social > affiliate,3,False,0.0
+233,search > display,2,True,19.78
+234,search > display,2,True,46.8
+235,display > search > search > social > search,5,False,0.0
+236,social > email > direct > search,4,False,0.0
+237,email > affiliate > search > social > search,5,False,0.0
+238,display,1,False,0.0
+239,direct > display > email > search,4,False,0.0
+240,social > social > social > display > search > search,6,True,69.98
+241,social > affiliate > email > display,4,True,51.58
+242,display > social > email,3,False,0.0
+243,social > affiliate > social > direct > direct,5,False,0.0
+244,direct > affiliate > search,3,False,0.0
+245,direct > display > social > social,4,True,54.11
+246,direct > direct > search > affiliate > display,5,False,0.0
+247,affiliate > direct > search,3,True,119.71
+248,search > search > social,3,True,30.47
+249,search > direct,2,False,0.0
+250,search > social > direct,3,False,0.0
+251,affiliate,1,False,0.0
+252,social > social > search,3,True,53.75
+253,display > display,2,False,0.0
+254,social > direct > affiliate > email,4,True,28.33
+255,social > search > search > display > search,5,True,76.03
+256,social,1,False,0.0
+257,email > display > display,3,True,33.38
+258,social > search > display > social,4,True,100.42
+259,display,1,False,0.0
+260,direct > social > direct > search > display,5,False,0.0
+261,search > search,2,False,0.0
+262,direct > email > display,3,False,0.0
+263,social > search,2,False,0.0
+264,display > email > search,3,False,0.0
+265,search > email > search > search > display,5,False,0.0
+266,search > social > search > search > affiliate > search > search > display,8,True,96.73
+267,search > direct > affiliate,3,False,0.0
+268,search > search > social,3,False,0.0
+269,social > direct > direct,3,False,0.0
+270,social > social > search > search > display,5,False,0.0
+271,email > direct,2,True,37.48
+272,affiliate > display > affiliate > social > social,5,False,0.0
+273,email > search > search > search > search,5,True,41.8
+274,email > search,2,False,0.0
+275,affiliate > email > display > search,4,False,0.0
+276,email > affiliate > social > direct > direct,5,False,0.0
+277,display > direct,2,False,0.0
+278,affiliate > social,2,True,63.92
+279,email > social > affiliate,3,False,0.0
+280,affiliate > direct,2,False,0.0
+281,social > search > social > email,4,False,0.0
+282,email > email > search > social,4,False,0.0
+283,direct > affiliate,2,False,0.0
+284,display > search > display > search,4,False,0.0
+285,search > display > direct > display > direct,5,False,0.0
+286,email > display > email > search > search,5,False,0.0
+287,search > email,2,False,0.0
+288,direct > search > display > search > affiliate,5,True,149.04
+289,affiliate > display > display > direct > email,5,False,0.0
+290,email > direct > affiliate,3,False,0.0
+291,search > display > social > social > social > search,6,True,58.89
+292,display > display > direct > search,4,False,0.0
+293,search > direct > social,3,False,0.0
+294,search > search > email,3,False,0.0
+295,search,1,False,0.0
+296,search > direct > social > direct > social,5,True,86.98
+297,social > social > search,3,False,0.0
+298,display,1,False,0.0
+299,affiliate > social > search,3,False,0.0
+300,email > affiliate,2,True,37.16
+301,direct > social,2,False,0.0
+302,social > email > affiliate > direct,4,False,0.0
+303,social > search,2,True,32.12
+304,search > display > display,3,False,0.0
+305,search > display > search > email,4,True,121.06
+306,display > display > social,3,False,0.0
+307,social > email > search > display > display > direct > social,7,False,0.0
+308,search > search > social > search,4,False,0.0
+309,search,1,False,0.0
+310,display,1,False,0.0
+311,affiliate > email > search,3,False,0.0
+312,social > direct > email,3,False,0.0
+313,display > search > social > affiliate,4,False,0.0
+314,display > display > social,3,False,0.0
+315,search,1,False,0.0
+316,search > display,2,False,0.0
+317,search > email > direct > search > email,5,True,58.71
+318,search > email,2,False,0.0
+319,email > affiliate > social > social > display,5,True,98.63
+320,search > email > social > social > display,5,False,0.0
+321,social > display > social > email > search > search > social > search,8,True,89.37
+322,social > search > search,3,True,12.45
+323,social > display > search,3,False,0.0
+324,social > search,2,False,0.0
+325,affiliate,1,False,0.0
+326,social > email > direct > affiliate,4,True,59.82
+327,display > search > affiliate > display > social,5,True,45.66
+328,search > social,2,True,52.24
+329,social > search > search > social > display > email > search > affiliate,8,False,0.0
+330,search > email > social > social > email,5,False,0.0
+331,display > email,2,False,0.0
+332,search > social > social > direct,4,True,81.06
+333,affiliate > direct > search,3,True,62.64
+334,affiliate,1,False,0.0
+335,affiliate > search > search,3,False,0.0
+336,email > display,2,False,0.0
+337,social > display,2,False,0.0
+338,search > direct > social > display > direct,5,False,0.0
+339,email,1,False,0.0
+340,search > affiliate > search > direct > social,5,False,0.0
+341,display > search > search,3,True,27.25
+342,social > display > social,3,False,0.0
+343,social,1,False,0.0
+344,search > search > email > direct > email > social,6,False,0.0
+345,search > display > display,3,True,76.92
+346,email > social > search,3,False,0.0
+347,direct > social > display > search > display,5,False,0.0
+348,affiliate > social > search,3,False,0.0
+349,search,1,False,0.0
+350,display > social > email > social,4,False,0.0
+351,affiliate > social,2,False,0.0
+352,social > email,2,False,0.0
+353,search > direct > email > search,4,False,0.0
+354,search > social,2,True,44.97
+355,affiliate > social,2,False,0.0
+356,search > affiliate > search > social,4,True,148.15
+357,affiliate > search > social,3,False,0.0
+358,display > affiliate > search > search > search,5,True,52.84
+359,search > search,2,True,25.38
+360,email > direct,2,False,0.0
+361,display > affiliate > social,3,False,0.0
+362,search > direct > affiliate,3,False,0.0
+363,email > search > direct > affiliate,4,False,0.0
+364,email > social,2,False,0.0
+365,email > search > search,3,True,91.21
+366,email > search > affiliate > search > search > email,6,False,0.0
+367,search > search > display > social > social,5,True,219.55
+368,direct > affiliate > social,3,False,0.0
+369,affiliate > search > search > social,4,True,103.25
+370,email > search > social > display > search,5,False,0.0
+371,social > social,2,False,0.0
+372,social > social > direct > social,4,False,0.0
+373,social > search > direct,3,True,23.35
+374,social > display,2,True,119.34
+375,display > social > display,3,True,49.78
+376,display > affiliate > search > search > social,5,True,24.49
+377,email > search > affiliate > search > display > social,6,False,0.0
+378,search > display > direct > display > email,5,False,0.0
+379,affiliate > affiliate > affiliate > affiliate,4,False,0.0
+380,search > search > social > display > direct,5,False,0.0
+381,search > email,2,False,0.0
+382,social > display > search,3,False,0.0
+383,email > display,2,False,0.0
+384,search > search > display,3,False,0.0
+385,direct > affiliate,2,False,0.0
+386,affiliate > social,2,False,0.0
+387,search > direct > affiliate > display > search > search,6,False,0.0
+388,social > display > social,3,False,0.0
+389,social > search,2,False,0.0
+390,search > direct > email,3,False,0.0
+391,display > search > search > email,4,False,0.0
+392,email > display,2,False,0.0
+393,social > search,2,False,0.0
+394,social,1,False,0.0
+395,affiliate,1,False,0.0
+396,direct > search > display > search > search > search > direct,7,False,0.0
+397,search > direct,2,False,0.0
+398,social > search > social > search,4,False,0.0
+399,direct > search,2,True,48.89
