@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 from bislab.cases.base import CaseResult, Chart, Metric, Series, Table
 from bislab.report import render_case, render_index, write_case, write_index
 
@@ -94,3 +96,16 @@ def test_chart_handles_empty_and_flat_series() -> None:
     )
     line_html = render_case(lines, 1)
     assert "<polyline" in line_html
+
+
+def test_chart_with_mismatched_series_raises() -> None:
+    broken = _result(
+        chart=Chart(
+            title="Broken",
+            caption="Three categories, two values",
+            categories=("a", "b", "c"),
+            series=(Series("Short", (1.0, 2.0)),),
+        )
+    )
+    with pytest.raises(ValueError, match="one value per category"):
+        render_case(broken, 1)

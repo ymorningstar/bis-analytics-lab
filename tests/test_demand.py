@@ -81,6 +81,19 @@ def test_wape_and_mape_hand_computed() -> None:
         demand.mape(np.array([0.0, 1.0]), np.array([1.0, 1.0]))
 
 
+def test_wide_rejects_duplicate_rows() -> None:
+    frame = demand.generate(2)
+    duplicated = pd.concat([frame, frame.iloc[[0]]], ignore_index=True)
+    with pytest.raises(ValueError, match="duplicate"):
+        demand._wide(duplicated)
+
+
+def test_wide_rejects_incomplete_grid() -> None:
+    frame = demand.generate(2).iloc[:-1]
+    with pytest.raises(ValueError, match="incomplete"):
+        demand._wide(frame)
+
+
 def test_supervised_frame_targets_follow_origins() -> None:
     dates, units, promos = _fixture(days=80)
     supervised = demand.build_supervised(units, promos, dates)

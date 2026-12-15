@@ -81,6 +81,18 @@ def test_fit_markov_validates_lengths() -> None:
         attribution.fit_markov([["search"]], [True, False])
 
 
+def test_validate_frame_rejects_inconsistent_revenue() -> None:
+    frame = attribution.generate(1).head(3).copy()
+    frame.loc[frame.index[0], "converted"] = True
+    frame.loc[frame.index[0], "revenue_usd"] = 0.0
+    with pytest.raises(ValueError):
+        attribution.validate_frame(frame)
+    frame.loc[frame.index[0], "converted"] = False
+    frame.loc[frame.index[0], "revenue_usd"] = 5.0
+    with pytest.raises(ValueError):
+        attribution.validate_frame(frame)
+
+
 def test_conversion_probability_requires_absorbing_states() -> None:
     matrix = np.zeros((2, 2))
     with pytest.raises(ValueError):

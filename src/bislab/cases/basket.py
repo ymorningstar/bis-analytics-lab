@@ -125,6 +125,9 @@ def generate(seed: int) -> pd.DataFrame:
 
 
 def _transactions(frame: pd.DataFrame) -> list[frozenset[str]]:
+    missing = {"basket_id", "item"} - set(frame.columns)
+    if missing:
+        raise ValueError(f"basket data is missing columns: {sorted(missing)}")
     baskets: dict[int, set[str]] = {}
     for basket_id, item in zip(frame["basket_id"], frame["item"], strict=True):
         baskets.setdefault(int(basket_id), set()).add(str(item))
@@ -220,6 +223,8 @@ def run(seed: int) -> CaseResult:
     started = time.perf_counter()
     frame = generate(seed)
     transactions = _transactions(frame)
+    if not transactions:
+        raise ValueError("no baskets to analyse")
     basket_count = len(transactions)
     min_count = max(1, int(np.ceil(MIN_SUPPORT * basket_count)))
     itemsets = frequent_itemsets(transactions, min_count, MAX_SIZE)

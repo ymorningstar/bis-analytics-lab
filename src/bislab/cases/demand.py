@@ -75,7 +75,14 @@ def generate(seed: int) -> pd.DataFrame:
 
 
 def _wide(frame: pd.DataFrame) -> tuple[pd.DatetimeIndex, np.ndarray, np.ndarray]:
+    if frame.duplicated(subset=["date", "store_code"]).any():
+        raise ValueError("duplicate store-day rows in the dataset")
     dates = pd.DatetimeIndex(sorted(frame["date"].unique()))
+    expected = len(dates) * len(STORES)
+    if len(frame) != expected:
+        raise ValueError(
+            f"incomplete store-day grid: expected {expected} rows, found {len(frame)}"
+        )
     lookup = {date.strftime("%Y-%m-%d"): index for index, date in enumerate(dates)}
     units = np.zeros((len(dates), len(STORES)))
     promos = np.zeros((len(dates), len(STORES)))

@@ -118,6 +118,20 @@ def generate(seed: int) -> pd.DataFrame:
     return pd.DataFrame.from_records(rows)
 
 
+def validate_frame(frame: pd.DataFrame) -> None:
+    required = {"path", "converted", "revenue_usd"}
+    missing = required - set(frame.columns)
+    if missing:
+        raise ValueError(f"journey data is missing columns: {sorted(missing)}")
+    if (frame["revenue_usd"] < 0).any():
+        raise ValueError("revenue cannot be negative")
+    converted = frame["converted"].astype(bool)
+    if (converted & (frame["revenue_usd"] <= 0)).any():
+        raise ValueError("every converted journey must carry positive revenue")
+    if (~converted & (frame["revenue_usd"] != 0)).any():
+        raise ValueError("non-converting journeys must have zero revenue")
+
+
 def _sequences(frame: pd.DataFrame) -> list[list[str]]:
     sequences: list[list[str]] = []
     for path in frame["path"]:
@@ -204,6 +218,7 @@ def _shares(revenue: dict[str, float]) -> dict[str, float]:
 def run(seed: int) -> CaseResult:
     started = time.perf_counter()
     frame = generate(seed)
+    validate_frame(frame)
     sequences = _sequences(frame)
     conversions = [bool(value) for value in frame["converted"]]
     revenues = [float(value) for value in frame["revenue_usd"]]

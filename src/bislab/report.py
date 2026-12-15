@@ -84,6 +84,9 @@ summary { cursor: pointer; color: var(--muted); }
 
 
 def _svg(chart: Chart) -> str:
+    expected = len(chart.categories)
+    if any(len(series.values) != expected for series in chart.series):
+        raise ValueError("every chart series must have one value per category")
     width, height = 720, 340
     rotated = any(len(label) > 12 for label in chart.categories)
     left, right, top, bottom = 64, 18, 20, 104 if rotated else 78

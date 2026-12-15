@@ -87,6 +87,12 @@ def test_rule_title_uses_display_names() -> None:
     assert rule.title == "Bread -> Butter"
 
 
+def test_transactions_reject_missing_columns() -> None:
+    frame = pd.DataFrame({"basket_id": [1, 1]})
+    with pytest.raises(ValueError):
+        basket._transactions(frame)
+
+
 def test_dataset_prices_match_catalog() -> None:
     frame = basket.generate(3)
     expected = frame["item"].map(basket.PRICE).to_numpy()
