@@ -267,6 +267,17 @@ def run(seed: int) -> CaseResult:
         )
         for rule in opportunities
     )
+    sensitivity_rows = tuple(
+        (
+            pct(threshold),
+            integer(sum(1 for count in itemsets.values() if count / basket_count >= threshold)),
+            integer(sum(1 for rule in rules if rule.support >= threshold)),
+            ratio(max((rule.lift for rule in rules if rule.support >= threshold), default=0.0))
+            if any(rule.support >= threshold for rule in rules)
+            else "n/a",
+        )
+        for threshold in (0.015, 0.02, 0.025, 0.03, 0.04)
+    )
     paired = {
         frozenset(pair[:2])
         for pair in PLANTED
@@ -348,6 +359,14 @@ def run(seed: int) -> CaseResult:
                 note="Rules below 50% confidence are excluded from this view. Ranking by "
                 "ceiling favours frequent antecedents and valuable consequents; it is still "
                 "an upper bound, not an adoption forecast.",
+            ),
+            Table(
+                title="Support-threshold sensitivity",
+                columns=("Minimum support", "Frequent itemsets", "Rules", "Best lift"),
+                rows=sensitivity_rows,
+                note="The lattice was mined at the lowest threshold shown; higher thresholds "
+                "reuse the same counts. Lowering the floor would require re-mining and would "
+                "surface many more spurious rules.",
             ),
             Table(
                 title="Planted affinity check",

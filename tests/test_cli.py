@@ -53,9 +53,13 @@ def test_run_single_case_writes_page(tmp_path: Path, capsys) -> None:
     payload = json.loads(capsys.readouterr().out)
     assert [case["slug"] for case in payload["cases"]] == ["basket"]
     assert (tmp_path / "basket.html").exists()
+    assert (tmp_path / "basket.json").exists()
     assert not (tmp_path / "index.html").exists()
     assert payload["cases"][0]["rows"] > 10_000
     assert len(payload["cases"][0]["metrics"]) >= 5
+    sidecar = json.loads((tmp_path / "basket.json").read_text(encoding="utf-8"))
+    assert sidecar["slug"] == "basket"
+    assert "basket.json" in payload["pages"]
 
 
 def test_missing_out_argument_exits_two() -> None:

@@ -43,9 +43,10 @@ method notes. There is no shared "dashboard" hiding the definitions.
 
 - Generator: 6,000 user journeys across six channels with planted channel effects and a
   conversion outcome at the end of each journey.
-- Methods: last-click, first-click, linear, and absorbing-Markov removal-effect attribution.
-  The Markov chain includes start, channel, conversion, and null states; removal effect is
-  the relative drop in conversion probability when a channel is removed.
+- Methods: last-click, first-click, linear, position-based (40/40/20), and
+  absorbing-Markov removal-effect attribution. The Markov chain includes start, channel,
+  conversion, and null states; removal effect is the relative drop in conversion
+  probability when journeys through a channel stop before conversion.
 - Output: conversions, attributed conversions and revenue per model, channel spend, ROI,
   and a comparison table.
 - Verification: Markov conversion probability is computed from the transition matrix;
@@ -87,8 +88,9 @@ Every case produces a `CaseResult`:
 - method notes and explicit assumptions;
 - the dataset row count and seed.
 
-`bislab run` writes one HTML page per case plus an index that links them. Pages are
-self-contained (inline CSS/SVG, no external assets) and escape all data-derived text.
+`bislab run` writes one HTML page per case plus an index that links them, and a JSON
+sidecar per case for pipelines. Pages are self-contained (inline CSS/SVG, no external
+assets) and escape all data-derived text.
 
 ## CLI
 

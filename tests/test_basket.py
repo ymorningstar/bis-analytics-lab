@@ -87,6 +87,17 @@ def test_rule_title_uses_display_names() -> None:
     assert rule.title == "Bread -> Butter"
 
 
+def test_run_reports_threshold_sensitivity() -> None:
+    result = basket.run(7)
+    titles = [table.title for table in result.tables]
+    assert "Support-threshold sensitivity" in titles
+    sensitivity = next(t for t in result.tables if t.title == "Support-threshold sensitivity")
+    assert len(sensitivity.rows) == 5
+    # raising the support floor can never add itemsets
+    counts = [int(row[1].replace(",", "")) for row in sensitivity.rows]
+    assert counts == sorted(counts, reverse=True)
+
+
 def test_transactions_reject_missing_columns() -> None:
     frame = pd.DataFrame({"basket_id": [1, 1]})
     with pytest.raises(ValueError):

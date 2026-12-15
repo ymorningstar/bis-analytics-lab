@@ -86,6 +86,9 @@ def _cmd_run(case: str, out: str, seed: int, as_json: bool) -> int:
         result = spec.run(seed)
         page = write_case(result, out_dir, position)
         pages[result.slug] = str(page)
+        sidecar = out_dir / f"{result.slug}.json"
+        sidecar.write_text(json.dumps(result.to_dict(), indent=2), encoding="utf-8")
+        pages[f"{result.slug}.json"] = str(sidecar)
         results.append(result)
     if case == "all":
         index_path = write_index(results, out_dir)

@@ -67,6 +67,18 @@ def test_click_attribution_totals_and_modes() -> None:
         attribution._click_revenue(sequences, revenues, "time-decay")
 
 
+def test_position_based_attribution() -> None:
+    attributed = attribution._click_revenue(
+        [["search"], ["search", "email"], ["search", "email", "direct"]],
+        [10.0, 20.0, 30.0],
+        "position",
+    )
+    # single touch: all 10; two touches: 10/10; three touches: 12/6/12
+    assert attributed["search"] == pytest.approx(10.0 + 10.0 + 30.0 * 0.4)
+    assert attributed["email"] == pytest.approx(10.0 + 30.0 * 0.2)
+    assert attributed["direct"] == pytest.approx(30.0 * 0.4)
+
+
 def test_shares_sum_to_one() -> None:
     revenue = {channel: float(index + 1) for index, channel in enumerate(attribution.CHANNELS)}
     shares = attribution._shares(revenue)

@@ -203,6 +203,18 @@ def _click_revenue(
             share = revenue / len(sequence)
             for channel in sequence:
                 attributed[channel] += share
+        elif mode == "position":
+            if len(sequence) == 1:
+                attributed[sequence[0]] += revenue
+            elif len(sequence) == 2:
+                attributed[sequence[0]] += revenue * 0.5
+                attributed[sequence[1]] += revenue * 0.5
+            else:
+                attributed[sequence[0]] += revenue * 0.4
+                attributed[sequence[-1]] += revenue * 0.4
+                middle_share = revenue * 0.2 / (len(sequence) - 2)
+                for channel in sequence[1:-1]:
+                    attributed[channel] += middle_share
         else:
             raise ValueError(f"unknown attribution mode: {mode}")
     return attributed
@@ -226,6 +238,7 @@ def run(seed: int) -> CaseResult:
     last = _click_revenue(sequences, revenues, "last")
     first = _click_revenue(sequences, revenues, "first")
     linear = _click_revenue(sequences, revenues, "linear")
+    position = _click_revenue(sequences, revenues, "position")
     model = fit_markov(sequences, conversions)
     effects = model.removal_effects()
     effect_total = sum(effects.values())
@@ -257,6 +270,7 @@ def run(seed: int) -> CaseResult:
                 money(first[channel]),
                 money(last[channel]),
                 money(linear[channel]),
+                money(position[channel]),
                 money(markov[channel]),
                 roi,
                 pct(weights[channel]),
@@ -308,7 +322,7 @@ def run(seed: int) -> CaseResult:
         slug="attribution",
         title="Who deserves credit for a conversion?",
         question="When a buyer touches six channels before converting, how much does each "
-        "model credit each channel, and how different is the resulting ROI?",
+        "of five attribution models credit each channel, and how different is the ROI?",
         headline=headline,
         metrics=metrics,
         tables=(
@@ -320,6 +334,7 @@ def run(seed: int) -> CaseResult:
                     "First-click",
                     "Last-click",
                     "Linear",
+                    "Position-based",
                     "Markov",
                     "Markov ROI",
                     "Markov share",
@@ -333,8 +348,9 @@ def run(seed: int) -> CaseResult:
         method_notes=(
             "Each journey is a sequence of channel touches ending in either conversion or "
             "no conversion. Last-click gives a converting journey's full revenue to its final "
-            "touch, first-click to its opening touch, and linear splits revenue evenly across "
-            "every touch in the path.",
+            "touch, first-click to its opening touch, linear splits revenue evenly across "
+            "every touch, and position-based gives 40% to the first touch, 40% to the last, "
+            "and 20% split across the middle.",
             "The Markov approach counts transitions between consecutive touches, plus "
             "start->first-touch and last-touch->conversion or null, then normalises each row "
             "into a transition matrix with conversion and null as absorbing states.",
