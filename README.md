@@ -6,6 +6,10 @@
 ![Local-first](https://img.shields.io/badge/local--first-brightgreen)
 ![Tests](https://img.shields.io/badge/tests-62-brightgreen)
 
+![Live Demo](docs/demo.gif)
+
+*Recorded from a real run: Erlang C staffing and a real FIFO queue simulation from seed 7.*
+
 A reproducible lab for the questions a Business Information Systems desk gets asked in
 the same week: which products travel together, how many agents a queue needs, who
 deserves credit for a conversion, whether a forecast beats last week, and where an order
