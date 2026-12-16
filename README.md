@@ -135,6 +135,20 @@ pipelines.
 Verified locally on Python 3.14.10 with pandas 3.1.2, numpy 2.5.5, and scikit-learn
 1.10.0; CI covers 3.12 and 3.13.
 
+**Windows without Python:** tagged builds publish
+`bislab-<version>-windows-x64.exe` under
+[Releases](https://github.com/ymorningstar/bis-analytics-lab/releases/latest). It is a
+PyInstaller one-file CLI with pandas, numpy, and scikit-learn embedded, not an installer,
+and it is unsigned, so SmartScreen may warn once. The tag workflow runs the basket case
+from the exe and checks that `basket.html` was written before publishing. Verify with
+`SHA256SUMS.txt`:
+
+```powershell
+certutil -hashfile .\bislab-0.2.0-windows-x64.exe SHA256
+.\bislab-0.2.0-windows-x64.exe --version
+.\bislab-0.2.0-windows-x64.exe run --case all --out reports
+```
+
 ## Command surface
 
 ### `bislab list`

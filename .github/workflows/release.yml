@@ -1,0 +1,69 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e ".[dev]" pyinstaller
+
+      - run: ruff check src tests
+      - run: mypy src
+      - run: pytest
+
+      - name: Build one-file Windows executable
+        run: |
+          pyinstaller --noconfirm --clean --onefile --name bislab `
+            --paths src `
+            --collect-all sklearn `
+            --collect-all scipy `
+            --collect-all pandas `
+            --collect-all numpy `
+            packaging/entry.py
+
+      - name: Assemble release assets
+        shell: pwsh
+        run: |
+          $version = (python -c "import bislab; print(bislab.__version__)")
+          $asset = "bislab-$version-windows-x64.exe"
+          Copy-Item "dist/bislab.exe" $asset
+          $hash = (Get-FileHash $asset -Algorithm SHA256).Hash.ToLower()
+          "$hash  $asset" | Out-File -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+          & "./$asset" --version
+          & "./$asset" list
+          & "./$asset" run --case basket --out tmp-reports --seed 7
+          if (-not (Test-Path tmp-reports/basket.html)) { throw "basket report missing" }
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $version = (python -c "import bislab; print(bislab.__version__)")
+          $asset = "bislab-$version-windows-x64.exe"
+          $notes = @"
+          Standalone Windows x64 executable for bis-analytics-lab $version, built on windows-latest from the tagged commit with PyInstaller.
+
+          This is a single-file CLI binary with Python, pandas, scikit-learn, and numpy embedded. It is not an installer and it is not code-signed, so SmartScreen may warn on first run.
+
+          Usage: verify against SHA256SUMS.txt, then run ``bislab.exe list`` or ``bislab.exe run --case all --out reports``. Datasets are synthetic; nothing is uploaded anywhere.
+          "@
+          gh release create "${{ github.ref_name }}" `
+            --title "${{ github.ref_name }}" `
+            --notes $notes `
+            $asset SHA256SUMS.txt

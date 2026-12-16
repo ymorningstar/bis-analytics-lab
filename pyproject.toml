@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bis-analytics-lab"
-version = "0.1.0"
+version = "0.2.0"
 description = "Five reproducible BIS case studies: baskets, support queues, attribution, demand, and process mining."
 readme = "README.md"
 license = "MIT"
